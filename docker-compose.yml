@@ -1,0 +1,19 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bandmanager-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bandmanager
+      POSTGRES_USER: bandmanager_user
+      POSTGRES_PASSWORD: "Capricornio_BandManager"
+    ports:
+      - "5438:5432"
+    volumes:
+      - bandmanager_data:/var/lib/postgresql/data
+
+volumes:
+  bandmanager_data:
+    external: true
+    name: bandmanager_postgres_data
